@@ -1,0 +1,48 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Loan Risk Assessment',
+    typeNamePlural: 'Loan Risk Assessments',
+    title: { type: #STANDARD, value: 'LoanID' },
+    description: { value: 'CustomerName' }
+  },
+  presentationVariant: [{ sortOrder: [{ by: 'LoanID', direction: #DESC }] }]
+}
+annotate view ZC_LoanRisk with
+{
+  @UI.facet: [
+    {
+      id: 'idIdentification',
+      type: #IDENTIFICATION_REFERENCE,
+      label: 'General Information',
+      position: 10
+    }
+  ]
+
+  @UI: { lineItem:       [ { position: 10, label: 'Loan ID' } ],
+         identification: [ { position: 10, label: 'Loan ID' } ],
+         selectionField: [ { position: 10 } ] }
+  LoanID;
+
+  @UI: { lineItem:       [ { position: 20, label: 'Customer Name' } ],
+         identification: [ { position: 20, label: 'Customer Name' } ],
+         selectionField: [ { position: 20 } ] }
+  CustomerName;
+
+  @UI: { lineItem:       [ { position: 30, label: 'Amount' } ],
+         identification: [ { position: 30, label: 'Amount' } ] }
+  LoanAmount;
+
+  @UI: { lineItem:       [ { position: 40, label: 'Risk Score' } ],
+         identification: [ { position: 40, label: 'Risk Score' } ] }
+  RiskScore;
+
+  @UI: { lineItem:       [ { position: 50, label: 'Status' } ],
+         identification: [ { position: 50, label: 'Status' } ],
+         selectionField: [ { position: 30 } ] }
+  ApprovalStatus;
+  
+  /* Hidden technical fields */
+  @UI.hidden: true
+  CurrencyCode;
+}

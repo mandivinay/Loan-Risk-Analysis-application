@@ -1,0 +1,34 @@
+unmanaged implementation in class zbp_i_loanrisk unique;
+strict ( 2 );
+with draft; // Enabled Draft
+
+define behavior for ZI_LoanRisk alias Loan
+/* In draft, lock master must be combined with a total etag field */
+lock master total etag RiskScore
+authorization master ( instance, global )
+draft table zloan_risk_d // This is the table name for the draft storage
+{
+  create;
+  update;
+  delete;
+
+
+  /* Mandatory Draft Actions for unmanaged */
+  draft action Edit;
+  draft action Activate;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
+
+  field ( readonly ) LoanID;
+
+  mapping for zloan_risk
+  {
+    LoanID = loan_id;
+    CustomerName = customer_name;
+    LoanAmount = loan_amount;
+    CurrencyCode = currency_code;
+    RiskScore = risk_score;
+    ApprovalStatus = approval_status;
+  }
+}

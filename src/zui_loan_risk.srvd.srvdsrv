@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition for Loan Risk'
+define service ZUI_LOAN_RISK {
+  expose ZC_LoanRisk as Loan;
+}
